@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readSettings } from "@/lib/chat";
 import { sql } from "@/lib/db";
 import { json, readJson, refuseCrossSiteWrite } from "@/lib/http";
+import { countOf, roomsCreatedBy } from "@/lib/limits";
 import { getSession, withSessionCookie } from "@/lib/session";
 
 function slugify(name: string) {
@@ -16,12 +17,19 @@ export async function POST(request: Request) {
   const blocked = refuseCrossSiteWrite(request);
   if (blocked) return blocked;
   const session = await getSession(request);
+  if (!session) return json({ error: "Open the chat first, then create a room." }, 401);
   if (session.profile.banned) {
     return withSessionCookie(json({ error: "This account is banned." }, 403), session);
   }
   const settings = await readSettings();
-  if (!settings.allow_new_rooms && !session.profile.is_admin) {
+  if (!settings.allow_new_rooms && !session.canAdmin) {
     return withSessionCookie(json({ error: "New rooms are closed right now." }, 403), session);
+  }
+  if ((await countOf("rooms")) >= 300) {
+    return withSessionCookie(json({ error: "This chat already has enough rooms." }, 429), session);
+  }
+  if (!session.canAdmin && (await roomsCreatedBy(session.profile.id)) >= 5) {
+    return withSessionCookie(json({ error: "You already created the most rooms allowed." }, 429), session);
   }
   const body = await readJson<{ name?: string; description?: string }>(request);
   const name = (body?.name ?? "").replace(/\s+/g, " ").trim().slice(0, 40);

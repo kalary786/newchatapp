@@ -273,9 +273,6 @@ export function AdminApp() {
                     <Button variant="outline" onClick={() => void updateUser(user.id, { banned: !user.banned })}>
                       {user.banned ? "Unban" : "Ban"}
                     </Button>
-                    <Button variant="outline" onClick={() => void updateUser(user.id, { is_admin: !user.is_admin })}>
-                      {user.is_admin ? "Remove admin" : "Make admin"}
-                    </Button>
                   </CardContent>
                 </Card>
               ))

@@ -5,7 +5,8 @@ import { getSession, withSessionCookie } from "@/lib/session";
 
 export async function GET(request: Request) {
   try {
-    const session = await getSession(request);
+    const session = await getSession(request, { create: true });
+    if (!session) return json({ error: "Chat is full right now. Try again later." }, 503);
     const [settings, rooms, people] = await Promise.all([
       readSettings(),
       listRoomsFor(session.profile),
@@ -17,7 +18,7 @@ export async function GET(request: Request) {
         me: {
           id: session.profile.id,
           displayName: session.profile.display_name,
-          isAdmin: session.profile.is_admin,
+          isAdmin: session.canAdmin,
           muted: session.profile.muted,
           banned: session.profile.banned,
           simulated: session.simulated,

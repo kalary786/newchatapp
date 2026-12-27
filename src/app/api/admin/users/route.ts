@@ -6,7 +6,8 @@ export async function POST(request: Request) {
   const blocked = refuseCrossSiteWrite(request);
   if (blocked) return blocked;
   const session = await getSession(request);
-  if (!session.profile.is_admin) {
+  if (!session) return json({ error: "Admin only." }, 401);
+  if (!session.canAdmin) {
     return withSessionCookie(json({ error: "Admin only." }, 403), session);
   }
   const body = await readJson<{
@@ -24,9 +25,6 @@ export async function POST(request: Request) {
   }
   if (typeof body?.banned === "boolean") {
     await sql("update profiles set banned = $1 where id = $2", [body.banned, id]);
-  }
-  if (typeof body?.is_admin === "boolean") {
-    await sql("update profiles set is_admin = $1 where id = $2", [body.is_admin, id]);
   }
   return withSessionCookie(json({ ok: true }), session);
 }

@@ -6,8 +6,9 @@ import { getSession, withSessionCookie } from "@/lib/session";
 import type { Profile, Room } from "@/lib/types";
 
 export async function GET(request: Request) {
-  const session = await getSession(request);
-  if (!session.profile.is_admin) {
+  const session = await getSession(request, { create: true });
+  if (!session) return json({ error: "Chat is full right now. Try again later." }, 503);
+  if (!session.canAdmin) {
     return withSessionCookie(json({ error: "Admin only." }, 403), session);
   }
   const [settings, rooms, users, stats] = await Promise.all([

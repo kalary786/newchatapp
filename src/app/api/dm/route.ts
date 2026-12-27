@@ -9,6 +9,7 @@ export async function POST(request: Request) {
   const blocked = refuseCrossSiteWrite(request);
   if (blocked) return blocked;
   const session = await getSession(request);
+  if (!session) return json({ error: "Open the chat first, then start a direct message." }, 401);
   if (session.profile.banned) {
     return withSessionCookie(json({ error: "This account is banned." }, 403), session);
   }

@@ -6,7 +6,8 @@ export async function POST(request: Request) {
   const blocked = refuseCrossSiteWrite(request);
   if (blocked) return blocked;
   const session = await getSession(request);
-  if (!session.profile.is_admin) {
+  if (!session) return json({ error: "Admin only." }, 401);
+  if (!session.canAdmin) {
     return withSessionCookie(json({ error: "Admin only." }, 403), session);
   }
   const body = await readJson<{

@@ -62,7 +62,7 @@ export async function canAccessRoom(profile: Profile, roomId: string) {
   const rooms = await sql<Room>("select * from rooms where id = $1", [roomId]);
   const room = rooms[0];
   if (!room || room.archived) return null;
-  if (room.kind === "public" || profile.is_admin) return room;
+  if (room.kind === "public") return room;
   const members = await sql(
     "select 1 from room_members where room_id = $1 and profile_id = $2",
     [roomId, profile.id],
