@@ -251,7 +251,7 @@ export function ChatApp() {
           <p className="text-xs text-white/55">Domain chat</p>
         </div>
         {data?.me.isAdmin ? (
-          <Button variant="ghost" size="icon-sm" render={<Link href="/admin" />}>
+          <Button variant="ghost" size="icon-sm" nativeButton={false} render={<Link href="/admin" />}>
             <SettingsIcon />
           </Button>
         ) : null}

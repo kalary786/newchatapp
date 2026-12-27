@@ -102,7 +102,7 @@ export function AdminApp() {
         <div>
           <p className="text-lg font-medium">Manage is closed</p>
           <p className="mt-2 text-sm text-white/60">{error}</p>
-          <Button className="mt-4" render={<Link href="/" />}>
+          <Button className="mt-4" nativeButton={false} render={<Link href="/" />}>
             Back to chat
           </Button>
         </div>
@@ -121,7 +121,7 @@ export function AdminApp() {
   return (
     <div className="min-h-dvh bg-[#14110d] text-amber-50">
       <header className="flex items-center gap-3 border-b border-white/10 px-4 py-4">
-        <Button variant="ghost" size="icon" render={<Link href="/" />}>
+        <Button variant="ghost" size="icon" nativeButton={false} render={<Link href="/" />}>
           <ArrowLeft />
         </Button>
         <div>
