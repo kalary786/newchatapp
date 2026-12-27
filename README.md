@@ -1,29 +1,20 @@
 # Mehfil
 
-Mehfil is a domain chat app. People open the site, pick a name, join rooms, and send direct messages. Admins manage rooms, members, announcements, and ads from `/admin` on the same domain.
+Mehfil is an Android chat app written in Kotlin. People pick a name, join rooms, send messages, and manage rooms, people, and ads from the Manage screen.
 
-Chat messages, rooms, and member names are stored in the app database. Ads are the only part that comes from Firebase and Google ad slots.
+This first version saves chat on the phone. Google test ads show until a real AdMob account is connected. Node.js is not required.
 
-## Run locally
+## Open on Windows
+
+1. Install [Android Studio](https://developer.android.com/studio).
+2. Open the `sync-core` folder.
+3. Let Gradle sync finish.
+4. Start an emulator or plug in a phone, then press Run.
+
+## Build from the command line
 
 ```bash
-npm install
-npm run dev
+./gradlew assembleDebug
 ```
 
-The dev server listens on [http://127.0.0.1:43147](http://127.0.0.1:43147).
-
-Local data is kept in `.pglite/`. The published app uses its own Postgres database.
-
-## Ads
-
-Until Firebase and ad values are set, the chat shows labeled sample ads. After those values are added in App Secrets, the app loads Firebase and the live ad slots. No republish is needed for the secrets themselves.
-
-## Manage
-
-Open `/admin` to:
-
-- rename the site and set the welcome banner
-- turn direct messages, new rooms, and ads on or off
-- rename, pin, or archive rooms
-- mute, ban, or promote members
+The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
